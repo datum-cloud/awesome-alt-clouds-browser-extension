@@ -27,7 +27,7 @@ The toolbar icon is the Alt Cloud logo with a coloured dot in the bottom-right c
 
 ## Suggest flow
 
-Clicking **Suggest this site** opens a prefilled GitHub issue matching the format expected by the `evaluate-submission.yml` workflow — URL, timestamp, and a standard notes field. The GitHub Action evaluates the service and assigns name, description, and category automatically. The user reviews and submits the form manually.
+Clicking **Suggest this site** opens the [alt-cloud.org/submit](https://alt-cloud.org/submit/) form in a new tab. The user completes and submits the form there; nothing is posted automatically.
 
 ## Report / correction flow
 
@@ -39,7 +39,7 @@ From any listed state (green, amber, Future Cloud), a secondary action opens a p
 |------|--------|
 | Page content read | `document.title`, `<meta og:*>` tags, favicon URL, and `location.hostname`. Nothing else. |
 | Data sent off-device | **None by default.** The only outbound request is a daily fetch of `clouds.json` from `alt-cloud.org`. |
-| Suggestion flow | Opens a prefilled GitHub issue URL in a new tab. The user reviews and submits manually — nothing is posted automatically. |
+| Suggestion flow | Opens alt-cloud.org/submit/ in a new tab. The user submits manually — nothing is posted automatically. |
 | Telemetry | None. No analytics, no remote config, no kill switch. |
 
 This privacy posture is intentional. Alt Cloud is built on a transparency thesis — the extension should be congruent with that.

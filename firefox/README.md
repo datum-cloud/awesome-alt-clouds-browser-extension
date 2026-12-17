@@ -26,12 +26,7 @@ A Manifest V3 Chrome extension. On any page it tells you one of four things abou
 
 ## Suggest flow
 
-Clicking **Suggest this site** opens a prefilled GitHub issue form with:
-- Domain and page URL (from the tab)
-- Page title and OG metadata (extracted from the page)
-- An editable category dropdown (pre-populated with a best-guess)
-
-The user reviews and submits the form manually. The existing evaluation pipeline handles the rest.
+Clicking **Suggest this site** opens the [alt-cloud.org/submit](https://alt-cloud.org/submit/) form in a new tab. The user completes and submits the form there; nothing is posted automatically.
 
 ## Report / correction flow
 
@@ -43,7 +38,7 @@ From any listed state (green, amber, Future Cloud), a secondary action opens a p
 |------|--------|
 | Page content read | `document.title`, `<meta og:*>` tags, favicon URL, and `location.hostname`. Nothing else. |
 | Data sent off-device | **None by default.** The only outbound request is a daily fetch of `clouds.json` from `alt-cloud.org`. |
-| Suggestion flow | Opens a prefilled GitHub issue URL in a new tab. The user reviews and submits manually — nothing is posted automatically. |
+| Suggestion flow | Opens alt-cloud.org/submit/ in a new tab. The user submits manually — nothing is posted automatically. |
 | Telemetry | None. No analytics, no remote config, no kill switch. |
 
 This privacy posture is intentional. Alt Cloud is built on a transparency thesis — the extension should be congruent with that.
