@@ -28,7 +28,7 @@ The extension uses `chrome.storage.local` to cache one thing: a copy of the publ
 The extension makes exactly two kinds of outbound requests, both of which you can verify in your browser's network inspector:
 
 1. **Fetching the directory** at `https://www.alt-cloud.org/clouds.json`, no more than once every 24 hours (or on manual refresh from the popup). This request contains no information about you beyond what your browser sends with any HTTP request.
-2. **Opening a GitHub issue URL** in a new tab, only when you explicitly click "Suggest this site" or "Report a correction." This is a normal navigation in your browser; the extension does not submit anything on your behalf.
+2. **Opening a page in a new tab** — alt-cloud.org/submit/ when you click "Suggest this site", or a prefilled GitHub issue URL when you click "Report a correction" — only on your explicit click. This is a normal navigation in your browser; the extension does not submit anything on your behalf.
 
 That's the entire network footprint.
 

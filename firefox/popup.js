@@ -11,13 +11,15 @@
  *
  * Data read from the page (via chrome.scripting.executeScript):
  *   document.title, <meta og:*> tags, favicon href, location.hostname
- * Nothing is transmitted off-device. Clicking "Suggest" opens a prefilled
- * GitHub issue URL in a new tab; the user reviews and submits manually.
+ * Nothing is transmitted off-device. Clicking "Suggest" opens the
+ * alt-cloud.org/submit/ form in a new tab; corrections open a prefilled
+ * GitHub issue URL. The user reviews and submits manually.
  */
 
 'use strict';
 
 const DIRECTORY_URL = 'https://www.alt-cloud.org/';
+const SUBMIT_URL = 'https://alt-cloud.org/submit/';
 const GITHUB_ISSUES_URL = 'https://github.com/datum-cloud/awesome-alt-clouds/issues/new';
 
 const CRITERIA_META = [
@@ -220,46 +222,6 @@ function buildCriteriaBlock(criteria, score) {
 // Issue URL builder
 // ---------------------------------------------------------------------------
 
-/**
- * Submission issue — matches the body format produced by alt-cloud.org/submit/
- * so the existing evaluate-submission.yml workflow picks it up automatically.
- *
- * Example (issue #172):
- *   ## Cloud Service Submission
- *   ### URLs
- *   1. https://infron.ai/
- *   **Submitter:** Jacob Smith
- *   **Submitted:** 2026-04-25T21:59:55.524Z
- *   **Count:** 1
- *   ### Notes
- *   No additional notes provided.
- */
-function buildIssueUrl(meta) {
-  const title = `[Submission] ${meta.url}`;
-  const body = [
-    '## Cloud Service Submission',
-    '',
-    '### URLs',
-    `1. ${meta.url}`,
-    '',
-    '**Submitter:** Anonymous',
-    `**Submitted:** ${new Date().toISOString()}`,
-    '**Count:** 1',
-    '',
-    '### Notes',
-    'No additional notes provided.',
-    '',
-    '---',
-    '*This issue was automatically created via the submission form. A GitHub Action will evaluate each service and use AI to generate name, description, and category. Services that pass (2/3 or 3/3 criteria) will be added to a PR.*',
-  ].join('\n');
-
-  return `${GITHUB_ISSUES_URL}?` + new URLSearchParams({
-    title,
-    body,
-    labels: 'submission',
-  }).toString();
-}
-
 function buildReportUrl(entry, tab) {
   const title = `[Correction] ${entry.name}`;
   const body = [
@@ -360,7 +322,7 @@ async function renderPlus(tab) {
   );
 
   document.getElementById('btn-suggest').addEventListener('click', () => {
-    openTab(buildIssueUrl(meta));
+    openTab(SUBMIT_URL);
   });
 
 }
