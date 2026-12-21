@@ -20,6 +20,17 @@
 
 const DIRECTORY_URL = 'https://www.alt-cloud.org/';
 const SUBMIT_URL = 'https://alt-cloud.org/submit/';
+
+// Pre-fills the URL input on the submit page via the ?url= query param.
+function buildSubmitUrl(pageUrl) {
+  const u = new URL(SUBMIT_URL);
+  try {
+    u.searchParams.set('url', new URL(pageUrl).origin);
+  } catch {
+    // Not a parseable URL: open the form without prefill.
+  }
+  return u.toString();
+}
 const GITHUB_ISSUES_URL = 'https://github.com/datum-cloud/awesome-alt-clouds/issues/new';
 
 const CRITERIA_META = [
@@ -322,7 +333,7 @@ async function renderPlus(tab) {
   );
 
   document.getElementById('btn-suggest').addEventListener('click', () => {
-    openTab(SUBMIT_URL);
+    openTab(buildSubmitUrl(meta.url));
   });
 
 }
